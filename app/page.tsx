@@ -3,10 +3,9 @@ import MadeNote from "@/components/MadeNote";
 import { faqWithDisclaimer, formatPrice, product } from "@/lib/product";
 
 function Wordmark() {
-  // "refresh and go" with the "and" in the accent colour
   return (
     <>
-      refresh <span>and</span> go
+      Refresh <span>&amp;</span> Go
     </>
   );
 }
@@ -23,18 +22,23 @@ export default async function Home({
   return (
     <>
       <div className="announce">
-        <div className="wrap">Made to order · Production begins about {product.productionWeeks} weeks after you order</div>
+        <div className="wrap">
+          <span>Made to order · production begins about {product.productionWeeks} weeks after you order</span>
+          <span className="secondary">Secure checkout · Gift notes available</span>
+        </div>
       </div>
 
       <header className="site-header">
         <div className="wrap">
+          <nav className="nav-left" aria-label="Main">
+            <a href="#shop">The comb</a>
+            <a href="#gift">Gifting</a>
+            <a href="#faq">FAQ</a>
+          </nav>
           <a href="/" className="logo" aria-label={product.brand}><Wordmark /></a>
-          <nav className="nav" aria-label="Main">
-            <a href="#shop" className="text-link">The comb</a>
-            <a href="#gift" className="text-link">Gifting</a>
-            <a href="#faq" className="text-link">FAQ</a>
+          <nav className="nav-right" aria-label="Shop">
             <a href="#shop" className="bag" aria-label={`Shop, ${price}`}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                 <path d="M6 8h12l-1 13H7L6 8Z" />
                 <path d="M9 8V6a3 3 0 0 1 6 0v2" />
               </svg>
@@ -52,70 +56,89 @@ export default async function Home({
 
       <main>
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <div className="inner">
-              <span className="eyebrow">The Refresh Comb</span>
-              <h1 id="hero-title">
-                Post-workout hair, <em>handled.</em>
-              </h1>
-              <p>Comb and towel in one. Dry and detangle in the locker room, then get on with your day.</p>
-              <a href="#shop" className="btn">Shop the comb · {price.replace(" CAD", "")}</a>
+          <div className="wrap">
+            <div className="hero-media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={hero.src} alt={hero.alt} width={1320} height={648} fetchPriority="high" />
+            </div>
+            <div className="hero-caption">
+              <div>
+                <h1 id="hero-title">The Refresh Comb</h1>
+                <div className="links">
+                  <a href="#shop" className="text-link">Shop now</a>
+                  <a href="#gift" className="text-link">Gift for her</a>
+                </div>
+              </div>
+              <p className="tag">Comb and towel in one, for post-workout hair that looks like you planned it.</p>
             </div>
           </div>
-          <div className="hero-media">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={hero.src} alt={hero.alt} width={1320} height={648} fetchPriority="high" />
+        </section>
+
+        <section className="duo" aria-label="Collection">
+          <div className="wrap">
+            <figure>
+              <a href="#shop" className="frame" aria-label="Shop the comb">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={hero.src} alt="" width={1320} height={648} loading="lazy" />
+              </a>
+              <figcaption>
+                <span className="label">The comb</span>
+                <span className="label muted">{price}</span>
+              </figcaption>
+            </figure>
+            <figure id="gift">
+              <a href="#shop" className="frame" aria-label="Shop the comb as a gift">
+                <div className="monogram">
+                  <div>
+                    <div className="mark">R<span>&amp;</span>G</div>
+                    <p>
+                      Ship it straight to her with a gift note. We tuck the note in and leave the receipt out.
+                      Order early: production starts about {product.productionWeeks} weeks after you order.
+                    </p>
+                  </div>
+                </div>
+              </a>
+              <figcaption>
+                <span className="label">The gift</span>
+                <span className="label muted">Gift note included</span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
         <section className="product" id="shop" aria-labelledby="product-title">
           <div className="wrap">
-            <h2 className="section-title">Towel-dry, detangle, done.</h2>
-            <div className="product-grid">
-              <div className="product-photo">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={hero.src} alt="" width={1320} height={648} loading="lazy" />
-                <span className="badge">Made to order</span>
-                <span className="number" aria-hidden="true"><small>N.</small>01</span>
-              </div>
-              <div className="product-info">
-                <span className="eyebrow" style={{ color: "var(--accent)" }}>{product.brand}</span>
-                <h2 id="product-title">{product.name}</h2>
-                <p className="lede">{product.description}</p>
-                <div className="price">{price.replace(" CAD", "")}<small>CAD</small></div>
-                <BuyBox max={product.maxQuantity} />
-                <MadeNote />
-                <dl className="specs">
-                  {product.details.map((d) => (
-                    <div key={d.label}>
-                      <dt>{d.label}</dt>
-                      <dd>{d.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+            <div className="product-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={hero.src} alt={hero.alt} width={1320} height={648} loading="lazy" />
             </div>
-          </div>
-        </section>
-
-        <section className="tiles" aria-label="Made for after the gym">
-          <div className="wrap">
-            <div className="tile tile-ink">
-              <div className="tile-copy">
-                <span className="eyebrow">After every session</span>
-                <h2>Soft on hair. <em>Quick on time.</em></h2>
-                <p>The microfibre sleeve soaks up water as the wide teeth work through knots, so there&apos;s no rough towel-rubbing and no waiting around with wet hair.</p>
-              </div>
-            </div>
-            <div className="tile tile-blush on-light" id="gift">
-              <div className="tile-copy">
-                <span className="eyebrow">The gift guide</span>
-                <h2>Buying for her? <em>Make it this.</em></h2>
-                <p>
-                  Ship it straight to her and add a gift note at checkout. We tuck the note in and leave the receipt out.
-                  Order early: production starts about {product.productionWeeks} weeks after you order.
-                </p>
-                <a href="#shop" className="btn-outline">Send as a gift</a>
+            <div className="product-info">
+              <span className="label" style={{ color: "var(--champagne)" }}>{product.brand}</span>
+              <h2 id="product-title">{product.name}</h2>
+              <div className="price">{price.replace(" CAD", "")}<small>CAD</small></div>
+              <p className="lede">{product.description}</p>
+              <BuyBox max={product.maxQuantity} />
+              <MadeNote />
+              <div className="accordion">
+                <details open>
+                  <summary>Details</summary>
+                  <dl className="specs">
+                    {product.details.map((d) => (
+                      <div key={d.label}>
+                        <dt>{d.label}</dt>
+                        <dd>{d.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </details>
+                <details>
+                  <summary>Production &amp; delivery</summary>
+                  <p>{product.disclaimer} {product.shipping.note}</p>
+                </details>
+                <details>
+                  <summary>Gifting</summary>
+                  <p>Use her address as the shipping address and add a gift note at checkout. Prices are never included in the package.</p>
+                </details>
               </div>
             </div>
           </div>
@@ -137,17 +160,17 @@ export default async function Home({
             <h2 id="how" className="section-title">How your order works</h2>
             <ol className="steps">
               <li>
-                <span className="when">Today</span>
+                <span className="label muted">Today</span>
                 <h3>You order</h3>
                 <p>Pay securely through Stripe. You&apos;ll get a receipt by email right away.</p>
               </li>
               <li>
-                <span className="when">About {product.productionWeeks} weeks later</span>
-                <h3>We start making it</h3>
+                <span className="label muted">About {product.productionWeeks} weeks later</span>
+                <h3>We begin making it</h3>
                 <p>Every comb is made to order, so production begins a couple of weeks after you buy.</p>
               </li>
               <li>
-                <span className="when">When it&apos;s ready</span>
+                <span className="label muted">When it&apos;s ready</span>
                 <h3>It ships to you</h3>
                 <p>We email you as soon as it&apos;s on its way. {product.shipping.note}</p>
               </li>
@@ -172,13 +195,28 @@ export default async function Home({
 
       <footer className="site-footer">
         <div className="wrap">
-          <div className="footer-top">
-            <div className="footer-mark"><Wordmark /></div>
-            <a href="#shop" className="btn-outline">Shop the comb</a>
+          <div className="footer-cols">
+            <div>
+              <h4>Made to order</h4>
+              <ul><li>Production begins about {product.productionWeeks} weeks after you order. We email you when it ships.</li></ul>
+            </div>
+            <div>
+              <h4>Shop</h4>
+              <ul>
+                <li><a href="#shop">The Refresh Comb</a></li>
+                <li><a href="#gift">Gifting</a></li>
+                <li><a href="#faq">FAQ</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Contact</h4>
+              <ul><li><a href={`mailto:${product.contactEmail}`}>{product.contactEmail}</a></li></ul>
+            </div>
           </div>
+          <div className="footer-mark"><Wordmark /></div>
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} {product.brand}</span>
-            <span>Questions? <a href={`mailto:${product.contactEmail}`}>{product.contactEmail}</a></span>
+            <span>Payments secured by Stripe</span>
           </div>
         </div>
       </footer>
