@@ -21,7 +21,8 @@ export const product = {
 
   // Put your photos in /public and list them here. The first one is the hero.
   images: [
-    { src: "/product.jpg", alt: "The Refresh Comb: a black wide-tooth comb wrapped in a grey microfibre towel sleeve" },
+    { src: "/product.jpg", alt: "The Refresh Comb: a black wide-tooth comb wrapped in a grey microfibre towel sleeve", width: 1320, height: 648 },
+    { src: "/handbag.jpg", alt: "A hand slipping the Refresh Comb into a beige handbag", width: 1448, height: 1086 },
   ],
 
   // Short facts shown under the buy button.

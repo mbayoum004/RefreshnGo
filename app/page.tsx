@@ -1,5 +1,6 @@
 import BuyBox from "@/components/BuyBox";
 import MadeNote from "@/components/MadeNote";
+import ProductGallery from "@/components/ProductGallery";
 import { faqWithDisclaimer, formatPrice, product } from "@/lib/product";
 
 function Wordmark() {
@@ -17,6 +18,7 @@ export default async function Home({
 }) {
   const { checkout } = await searchParams;
   const hero = product.images[0];
+  const lifestyle = product.images[1] ?? product.images[0];
   const price = formatPrice(product.priceCents);
 
   return (
@@ -59,7 +61,7 @@ export default async function Home({
           <div className="wrap">
             <div className="hero-media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={hero.src} alt={hero.alt} width={1320} height={648} fetchPriority="high" />
+              <img src={lifestyle.src} alt={lifestyle.alt} width={lifestyle.width} height={lifestyle.height} fetchPriority="high" />
             </div>
             <div className="hero-caption">
               <div>
@@ -74,44 +76,9 @@ export default async function Home({
           </div>
         </section>
 
-        <section className="duo" aria-label="Collection">
-          <div className="wrap">
-            <figure>
-              <a href="#shop" className="frame" aria-label="Shop the comb">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={hero.src} alt="" width={1320} height={648} loading="lazy" />
-              </a>
-              <figcaption>
-                <span className="label">The comb</span>
-                <span className="label muted">{price}</span>
-              </figcaption>
-            </figure>
-            <figure id="gift">
-              <a href="#shop" className="frame" aria-label="Shop the comb as a gift">
-                <div className="monogram">
-                  <div>
-                    <div className="mark">R<span>&amp;</span>G</div>
-                    <p>
-                      Ship it straight to her with a gift note. We tuck the note in and leave the receipt out.
-                      Order early: production starts about {product.productionWeeks} weeks after you order.
-                    </p>
-                  </div>
-                </div>
-              </a>
-              <figcaption>
-                <span className="label">The gift</span>
-                <span className="label muted">Gift note included</span>
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
         <section className="product" id="shop" aria-labelledby="product-title">
           <div className="wrap">
-            <div className="product-photo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={hero.src} alt={hero.alt} width={1320} height={648} loading="lazy" />
-            </div>
+            <ProductGallery images={product.images} />
             <div className="product-info">
               <span className="label" style={{ color: "var(--champagne)" }}>{product.brand}</span>
               <h2 id="product-title">{product.name}</h2>
@@ -144,14 +111,20 @@ export default async function Home({
           </div>
         </section>
 
-        <section className="features" aria-label="Why you'll reach for it">
+        <section className="story" aria-labelledby="story-title">
           <div className="wrap">
-            {product.features.map((f) => (
-              <div className="feature" key={f.title}>
-                <h3>{f.title}</h3>
-                <p>{f.body}</p>
-              </div>
-            ))}
+            <div className="story-copy">
+              <span className="label" style={{ color: "var(--champagne)" }}>From the gym to everywhere else</span>
+              <h2 id="story-title">Made to live <em>in your bag.</em></h2>
+              <ul className="feature-list">
+                {product.features.map((f) => (
+                  <li key={f.title}>
+                    <h3>{f.title}</h3>
+                    <p>{f.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -175,6 +148,18 @@ export default async function Home({
                 <p>We email you as soon as it&apos;s on its way. {product.shipping.note}</p>
               </li>
             </ol>
+          </div>
+        </section>
+
+        <section className="gift" id="gift" aria-labelledby="gift-title">
+          <div className="wrap">
+            <span className="label" style={{ color: "var(--champagne)" }}>The gift</span>
+            <h2 id="gift-title">Buying for her? <em>Make it this.</em></h2>
+            <p>
+              Ship it straight to her and add a gift note at checkout. We tuck the note in and leave the receipt out.
+              Order early: production starts about {product.productionWeeks} weeks after you order.
+            </p>
+            <a href="#shop" className="btn">Send as a gift · {price.replace(" CAD", "")}</a>
           </div>
         </section>
 
