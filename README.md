@@ -51,7 +51,7 @@ Test card: `4242 4242 4242 4242`, any future date, any CVC, any postal code.
 
 Shipping fees: Checkout currently collects a Canadian shipping address but charges no shipping. To charge shipping, create a shipping rate in **Product catalog → Shipping rates** and add `shipping_options: [{ shipping_rate: "shr_..." }]` in `app/api/checkout/route.ts`.
 
-Sales tax: to have Stripe calculate GST/HST, set up [Stripe Tax](https://dashboard.stripe.com/tax) and add `automatic_tax: { enabled: true }` in the same file.
+Sales tax: to have Stripe add GST/HST at checkout, set up [Stripe Tax](https://dashboard.stripe.com/tax) (your business address, plus a registration for each province you collect in), then set `STRIPE_AUTOMATIC_TAX=true` in Netlify and redeploy. The $15 price is before tax. Leave it `false` until Tax is set up, or checkout will fail.
 
 ## Hosting: why Netlify
 
