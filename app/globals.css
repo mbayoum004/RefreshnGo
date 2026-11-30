@@ -28,21 +28,6 @@
   --gutter: max(20px, env(safe-area-inset-left, 0px));
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14110e;
-    --surface: #1b1713;
-    --ink: #f6efe3;
-    --muted: #bdb0a0;
-    --line: #342c23;
-    --latte: #1f1a15;
-    --rose: #d4b06a;
-    --rose-deep: #e0bf7d;
-    --champagne: #dcb873;
-    --sage-soft: #24201a;
-    color-scheme: dark;
-  }
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -67,7 +52,7 @@ em { font-style: normal; color: var(--champagne); }
 .btn-ghost { background: transparent; color: var(--ink); }
 
 /* Announcement bar */
-.announce { background: var(--rose); color: #1f1a16; font-size: var(--step--2); letter-spacing: 0.14em; text-transform: uppercase; }
+.announce { background: #111111; color: var(--rose); font-size: var(--step--2); letter-spacing: 0.14em; text-transform: uppercase; }
 .announce .wrap { padding-block: 10px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 @media (max-width: 720px) { .announce .wrap { justify-content: center; text-align: center; } .announce .secondary { display: none; } }
 
