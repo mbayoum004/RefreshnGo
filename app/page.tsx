@@ -35,8 +35,8 @@ export default async function Home({
                 Post-workout hair, <em>handled.</em>
               </h1>
               <p className="lede fade-in d3">{product.description}</p>
-              <div className="price" aria-label={`Price ${price}`}>{price}</div>
-              <BuyBox max={product.maxQuantity} priceLabel={price} />
+              <div className="price">{formatPrice(product.priceCents).replace(" CAD", "")}<small>CAD</small></div>
+              <BuyBox max={product.maxQuantity} />
               <MadeNote />
               <dl className="specs">
                 {product.details.map((d) => (

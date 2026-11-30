@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function BuyBox({ max, priceLabel }: { max: number; priceLabel: string }) {
+export default function BuyBox({ max }: { max: number }) {
   const [qty, setQty] = useState(1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +38,7 @@ export default function BuyBox({ max, priceLabel }: { max: number; priceLabel: s
           </button>
         </div>
         <button type="button" className="btn" onClick={checkout} aria-busy={busy} disabled={busy}>
-          {busy ? "Opening secure checkout…" : `Order now · ${priceLabel}`}
+          {busy ? "Opening secure checkout…" : "Order now"}
         </button>
       </div>
       {error && (
