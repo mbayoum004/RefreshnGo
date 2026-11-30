@@ -1,16 +1,16 @@
 /* Layout: gallery-quiet luxury. Inset full-width imagery, tiny tracked capitals, generous whitespace, champagne details. */
 :root {
-  --bg: #fffbfa;          /* bright porcelain */
+  --bg: #ffffff;          /* clean white */
   --surface: #ffffff;
-  --ink: #3d2b31;         /* soft plum-brown instead of black */
-  --muted: #8a737a;
-  --line: #f3e2e5;
-  --latte: #fdeaee;       /* ballet pink panels */
-  --rose: #f4bccb;        /* pink for bars and buttons */
-  --rose-deep: #e892a8;
-  --champagne: #c3955a;   /* rose-gold accents */
-  --sage-soft: #eef4ef;
-  --on-dark: #fffbfa;
+  --ink: #2a241f;         /* warm charcoal for readable text */
+  --muted: #7d7266;
+  --line: #ece3d3;
+  --latte: #faf6ee;       /* the faintest gold tint for panels */
+  --rose: #d4b06a;        /* gold for bars and buttons */
+  --rose-deep: #c29a4f;
+  --champagne: #b08a45;   /* deeper gold for accents and headings */
+  --sage-soft: #f4f1e8;
+  --on-dark: #ffffff;
 
   --display: "Tenor Sans", "Optima", "Candara", ui-sans-serif, sans-serif;
   --body: "Jost", "Futura", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
@@ -30,16 +30,16 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1d1518;
-    --surface: #251b1f;
-    --ink: #fbeef1;
-    --muted: #c4abb2;
-    --line: #3a2a30;
-    --latte: #33232a;
-    --rose: #e9a5b7;
-    --rose-deep: #f2b8c6;
-    --champagne: #e2b97f;
-    --sage-soft: #243028;
+    --bg: #14110e;
+    --surface: #1b1713;
+    --ink: #f6efe3;
+    --muted: #bdb0a0;
+    --line: #342c23;
+    --latte: #1f1a15;
+    --rose: #d4b06a;
+    --rose-deep: #e0bf7d;
+    --champagne: #dcb873;
+    --sage-soft: #24201a;
     color-scheme: dark;
   }
 }
@@ -61,13 +61,13 @@ em { font-style: normal; color: var(--champagne); }
 .muted { color: var(--muted); }
 
 /* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding-inline: 36px; border: 1px solid var(--rose); border-radius: var(--r-ui); background: var(--rose); color: #3d2b31; font: inherit; font-size: var(--step--2); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
-.btn:hover { background: var(--rose-deep); border-color: var(--rose-deep); color: #3d2b31; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding-inline: 36px; border: 1px solid var(--rose); border-radius: var(--r-ui); background: var(--rose); color: #1f1a16; font: inherit; font-size: var(--step--2); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.btn:hover { background: var(--rose-deep); border-color: var(--rose-deep); color: #1f1a16; }
 .btn[aria-busy="true"] { opacity: .7; cursor: progress; }
 .btn-ghost { background: transparent; color: var(--ink); }
 
 /* Announcement bar */
-.announce { background: var(--rose); color: #3d2b31; font-size: var(--step--2); letter-spacing: 0.14em; text-transform: uppercase; }
+.announce { background: var(--rose); color: #1f1a16; font-size: var(--step--2); letter-spacing: 0.14em; text-transform: uppercase; }
 .announce .wrap { padding-block: 10px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 @media (max-width: 720px) { .announce .wrap { justify-content: center; text-align: center; } .announce .secondary { display: none; } }
 
@@ -171,7 +171,7 @@ em { font-style: normal; color: var(--champagne); }
 .faq summary { font-size: var(--step--1); letter-spacing: .1em; }
 
 /* Footer */
-.site-footer { background: var(--latte); color: var(--ink); }
+.site-footer { background: var(--latte); color: var(--ink); border-top: 1px solid var(--line); }
 .site-footer .wrap { padding-block: 64px 28px; display: grid; gap: 48px; }
 .footer-cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
 .footer-cols h4 { margin: 0 0 14px; font-size: var(--step--2); font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--champagne); }
