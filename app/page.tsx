@@ -1,6 +1,7 @@
 import BuyBox from "@/components/BuyBox";
 import MadeNote from "@/components/MadeNote";
 import ProductGallery from "@/components/ProductGallery";
+import ScrollEffects from "@/components/ScrollEffects";
 import { faqWithDisclaimer, formatPrice, product } from "@/lib/product";
 
 function Wordmark() {
@@ -17,8 +18,7 @@ export default async function Home({
   searchParams: Promise<{ checkout?: string }>;
 }) {
   const { checkout } = await searchParams;
-  const hero = product.images[0];
-  const lifestyle = product.images[1] ?? product.images[0];
+  const showcase = product.images.find((i) => i.src === "/comb-side.jpg") ?? product.images[0];
   const price = formatPrice(product.priceCents);
 
   return (
@@ -58,28 +58,33 @@ export default async function Home({
 
       <main>
         <section className="hero" aria-labelledby="hero-title">
-          <div className="wrap">
-            <div className="hero-media">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={lifestyle.src} alt={lifestyle.alt} width={lifestyle.width} height={lifestyle.height} fetchPriority="high" />
+          <div className="hero-inner">
+            <span className="label hero-eyebrow">Introducing The Refresh Comb</span>
+            <h1 id="hero-title" className="hero-mark">
+              <span className="hero-word">Refresh</span>
+              <span className="hero-pair"><span className="hero-amp">&amp;</span> <span className="hero-word">Go</span></span>
+            </h1>
+            <p className="hero-tag">Comb and towel in one, for post-workout hair that looks like you planned it.</p>
+            <div className="hero-links">
+              <a href="#shop" className="btn">Preorder · {price.replace(" CAD", "")}</a>
+              <a href="#gift" className="text-link">Gift for her</a>
             </div>
-            <div className="hero-caption">
-              <div>
-                <h1 id="hero-title">The Refresh Comb</h1>
-                <div className="links">
-                  <a href="#shop" className="text-link">Shop now</a>
-                  <a href="#gift" className="text-link">Gift for her</a>
-                </div>
-              </div>
-              <p className="tag">Comb and towel in one, for post-workout hair that looks like you planned it.</p>
-            </div>
+          </div>
+          <a href="#showcase" className="scroll-cue" aria-label="Scroll to see the comb"><span /></a>
+        </section>
+
+        <section className="showcase" id="showcase" aria-label="The Refresh Comb" data-scrub>
+          <div className="showcase-sticky">
+            <p className="showcase-line">Dry. Detangle. <em>Go.</em></p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="showcase-img" src={showcase.src} alt={showcase.alt} width={showcase.width} height={showcase.height} loading="eager" />
           </div>
         </section>
 
         <section className="product" id="shop" aria-labelledby="product-title">
           <div className="wrap">
             <ProductGallery images={product.images} />
-            <div className="product-info">
+            <div className="product-info" data-reveal>
               <span className="label" style={{ color: "var(--champagne)" }}>{product.brand}</span>
               <h2 id="product-title">{product.name}</h2>
               <div className="price">{price.replace(" CAD", "")}<small>CAD</small></div>
@@ -113,7 +118,7 @@ export default async function Home({
 
         <section className="story" aria-labelledby="story-title">
           <div className="wrap">
-            <div className="story-copy">
+            <div className="story-copy" data-reveal>
               <span className="label" style={{ color: "var(--champagne)" }}>From the gym to everywhere else</span>
               <h2 id="story-title">Made to live <em>in your bag.</em></h2>
               <ul className="feature-list">
@@ -131,7 +136,7 @@ export default async function Home({
         <section className="steps-section" aria-labelledby="how">
           <div className="wrap">
             <h2 id="how" className="section-title">How your order works</h2>
-            <ol className="steps">
+            <ol className="steps" data-reveal>
               <li>
                 <span className="label muted">Today</span>
                 <h3>You order</h3>
@@ -152,7 +157,7 @@ export default async function Home({
         </section>
 
         <section className="gift" id="gift" aria-labelledby="gift-title">
-          <div className="wrap">
+          <div className="wrap" data-reveal>
             <span className="label" style={{ color: "var(--champagne)" }}>The gift</span>
             <h2 id="gift-title">Buying for her? <em>Make it this.</em></h2>
             <p>
@@ -166,7 +171,7 @@ export default async function Home({
         <section className="faq" id="faq" aria-labelledby="faq-title">
           <div className="wrap">
             <h2 id="faq-title" className="section-title">Questions</h2>
-            <div className="faq-list">
+            <div className="faq-list" data-reveal>
               {faqWithDisclaimer().map((f, i) => (
                 <details key={f.q} open={i === 0}>
                   <summary>{f.q}</summary>
@@ -205,6 +210,7 @@ export default async function Home({
           </div>
         </div>
       </footer>
+      <ScrollEffects />
     </>
   );
 }

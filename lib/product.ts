@@ -22,7 +22,6 @@ export const product = {
   // Put your photos in /public and list them here. The first one is the hero.
   images: [
     { src: "/comb-counter.jpg", alt: "The Refresh Comb on a white counter: black wide teeth rising out of a grey microfibre towel sleeve", width: 1448, height: 1086 },
-    { src: "/handbag.jpg", alt: "A hand slipping the Refresh Comb into a beige handbag", width: 1448, height: 1086 },
     { src: "/comb-side.jpg", alt: "The Refresh Comb from the side, showing the black handle and the grey microfibre sleeve", width: 1448, height: 1086 },
     { src: "/comb-shelf.jpg", alt: "The Refresh Comb resting on a bathroom counter", width: 1448, height: 1086 },
   ],
