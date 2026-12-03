@@ -1,6 +1,6 @@
 # Refresh and Go: shop site
 
-A one-product storefront for **The Refresh Comb**, built with Next.js and Stripe Checkout.
+A one-product storefront for **The Refresh Brush**, a defrizzing hairbrush, built with Next.js and Stripe Checkout.
 
 - Customers pay on Stripe's hosted checkout page. Card details never touch this site.
 - The Stripe secret key lives only on the server, in environment variables.

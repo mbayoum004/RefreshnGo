@@ -9,10 +9,10 @@
  */
 export const product = {
   brand: "Refresh and Go",
-  name: "The Refresh Comb", // working name, change if you have one
-  tagline: "Dry, detangle, and get on with your day.",
+  name: "The Refresh Brush", // working name, change if you have one
+  tagline: "The defrizzing hairbrush that smooths frizz on the go.",
   description:
-    "A wide-tooth comb wrapped in a soft microfibre towel sleeve. As you comb, the sleeve soaks up water, so your hair dries faster after the gym shower without rough towel-rubbing.",
+    "A hairbrush made to defrizz. Brush it through and it smooths frizz and flyaways, so your hair looks put together wherever the day takes you.",
 
   // Price in the smallest currency unit (cents). 1500 = $15.00.
   priceCents: 1500,
@@ -21,26 +21,26 @@ export const product = {
 
   // Put your photos in /public and list them here. The first one is the hero.
   images: [
-    { src: "/comb-counter.jpg", alt: "The Refresh Comb on a white counter: black wide teeth rising out of a grey microfibre towel sleeve", width: 1448, height: 1086 },
-    { src: "/comb-side.jpg", alt: "The Refresh Comb from the side, showing the black handle and the grey microfibre sleeve", width: 1448, height: 1086 },
-    { src: "/comb-shelf.jpg", alt: "The Refresh Comb resting on a bathroom counter", width: 1448, height: 1086 },
+    { src: "/comb-counter.jpg", alt: "The Refresh Brush on a white counter: a defrizzing hairbrush with black bristles and a grey head", width: 1448, height: 1086 },
+    { src: "/comb-side.jpg", alt: "The Refresh Brush from the side, showing its black handle", width: 1448, height: 1086 },
+    { src: "/comb-shelf.jpg", alt: "The Refresh Brush resting on a bathroom counter", width: 1448, height: 1086 },
   ],
 
   // Short facts shown under the buy button.
   details: [
-    { label: "Sleeve", value: "Microfibre towel" },
-    { label: "Comb", value: "Wide-tooth" },
+    { label: "Type", value: "Defrizzing hairbrush" },
+    { label: "Handle", value: "Matte black" },
     { label: "Guarantee", value: "Money back" },
   ],
 
   features: [
     {
-      title: "Gym bag sized",
-      body: "Light and slim enough to live in your bag, so post-workout hair is handled before you leave the locker room.",
+      title: "Bag sized",
+      body: "Light and slim enough to live in your bag, so frizz is handled wherever you are.",
     },
     {
-      title: "Towel and comb in one",
-      body: "The microfibre sleeve draws water out as the wide teeth work through knots. One step instead of two.",
+      title: "Defrizz in a few strokes",
+      body: "Brush it through to smooth frizz and flyaways. No heat, no plugs, no fuss.",
     },
     {
       title: "Ready to give",
@@ -51,11 +51,11 @@ export const product = {
   // Preorder and guarantee wording. Shown on the product page, in the FAQ,
   // on the Stripe checkout page, and on the order confirmation page.
   disclaimer:
-    "This is a preorder: your comb is made after you order, and we'll email you when it ships.",
+    "This is a preorder: your brush is made after you order, and we'll email you when it ships.",
   guarantee:
     "Not satisfied? We offer a money-back guarantee.",
   refundPolicy:
-    "Because this is a preorder and we haven't made your comb yet, we're flexible: if you change your mind, just email us and we'll refund you. And if you're not satisfied once it arrives, our money-back guarantee has you covered.",
+    "Because this is a preorder and we haven't made your brush yet, we're flexible: if you change your mind, just email us and we'll refund you. And if you're not satisfied once it arrives, our money-back guarantee has you covered.",
 
   shipping: {
     // ISO country codes Stripe Checkout will accept shipping addresses for.

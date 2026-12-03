@@ -33,7 +33,7 @@ export default async function Home({
       <header className="site-header">
         <div className="wrap">
           <nav className="nav-left" aria-label="Main">
-            <a href="#shop">The comb</a>
+            <a href="#shop">The brush</a>
             <a href="#gift">Gifting</a>
             <a href="#faq">FAQ</a>
           </nav>
@@ -52,37 +52,37 @@ export default async function Home({
 
       {checkout === "canceled" && (
         <div className="notice" role="status">
-          <div className="wrap">Checkout was canceled and you weren&apos;t charged. Your comb is still here when you&apos;re ready.</div>
+          <div className="wrap">Checkout was canceled and you weren&apos;t charged. Your brush is still here when you&apos;re ready.</div>
         </div>
       )}
 
       <main>
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-inner">
-            <span className="label hero-eyebrow">Introducing The Refresh Comb</span>
+            <span className="label hero-eyebrow">Introducing The Refresh Brush</span>
             <h1 id="hero-title" className="hero-mark">
               <span className="hero-word">Refresh</span>
               <span className="hero-pair"><span className="hero-amp">&amp;</span> <span className="hero-word">Go</span></span>
             </h1>
-            <p className="hero-tag">Comb and towel in one, for post-workout hair that looks like you planned it.</p>
+            <p className="hero-tag">The defrizzing hairbrush, for smooth hair that looks like you planned it.</p>
             <div className="hero-links">
               <a href="#shop" className="btn">Preorder · {price.replace(" CAD", "")}</a>
               <a href="#gift" className="text-link">Gift for her</a>
             </div>
           </div>
-          <a href="#showcase" className="scroll-cue" aria-label="Scroll to see the comb"><span /></a>
+          <a href="#showcase" className="scroll-cue" aria-label="Scroll to see the brush"><span /></a>
         </section>
 
-        <section className="showcase" id="showcase" aria-label="The Refresh Comb" data-scrub>
+        <section className="showcase" id="showcase" aria-label="The Refresh Brush" data-scrub>
           <div className="showcase-sticky">
-            <p className="showcase-line">Dry. Detangle. <em>Go.</em></p>
+            <p className="showcase-line">Brush. Smooth. <em>Go.</em></p>
             <div className="showcase-frame">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="showcase-img" src={showcase.src} alt={showcase.alt} width={showcase.width} height={showcase.height} loading="eager" />
             </div>
             <p className="showcase-caption">
-              <span className="label">The Refresh Comb</span>
-              Towel and comb, in one.
+              <span className="label">The Refresh Brush</span>
+              Frizz, handled.
             </p>
           </div>
         </section>
@@ -125,7 +125,7 @@ export default async function Home({
         <section className="story" aria-labelledby="story-title">
           <div className="wrap">
             <div className="story-copy" data-reveal>
-              <span className="label" style={{ color: "var(--champagne)" }}>From the gym to everywhere else</span>
+              <span className="label" style={{ color: "var(--champagne)" }}>From your bag to everywhere</span>
               <h2 id="story-title">Made to live <em>in your bag.</em></h2>
               <ul className="feature-list">
                 {product.features.map((f) => (
@@ -151,7 +151,7 @@ export default async function Home({
               <li>
                 <span className="label muted">Next</span>
                 <h3>We make it</h3>
-                <p>Your comb is made after you preorder. Changed your mind before then? Email us and we&apos;ll refund you.</p>
+                <p>Your brush is made after you preorder. Changed your mind before then? Email us and we&apos;ll refund you.</p>
               </li>
               <li>
                 <span className="label muted">When it&apos;s ready</span>
@@ -194,12 +194,12 @@ export default async function Home({
           <div className="footer-cols">
             <div>
               <h4>Money-back guarantee</h4>
-              <ul><li>Not satisfied? We&apos;ll refund you. Preorders can be refunded any time before we make your comb.</li></ul>
+              <ul><li>Not satisfied? We&apos;ll refund you. Preorders can be refunded any time before we make your brush.</li></ul>
             </div>
             <div>
               <h4>Shop</h4>
               <ul>
-                <li><a href="#shop">The Refresh Comb</a></li>
+                <li><a href="#shop">The Refresh Brush</a></li>
                 <li><a href="#gift">Gifting</a></li>
                 <li><a href="#faq">FAQ</a></li>
               </ul>
