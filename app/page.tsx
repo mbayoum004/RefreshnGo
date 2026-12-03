@@ -25,7 +25,7 @@ export default async function Home({
     <>
       <div className="announce">
         <div className="wrap">
-          <span>Made to order · production begins about {product.productionWeeks} weeks after you order</span>
+          <span>Preorder now · Money-back guarantee</span>
           <span className="secondary">Secure checkout · Gift notes available</span>
         </div>
       </div>
@@ -99,8 +99,8 @@ export default async function Home({
                   </dl>
                 </details>
                 <details>
-                  <summary>Production &amp; delivery</summary>
-                  <p>{product.disclaimer} {product.shipping.note}</p>
+                  <summary>Preorder &amp; refunds</summary>
+                  <p>{product.disclaimer} {product.refundPolicy}</p>
                 </details>
                 <details>
                   <summary>Gifting</summary>
@@ -138,9 +138,9 @@ export default async function Home({
                 <p>Pay securely through Stripe. You&apos;ll get a receipt by email right away.</p>
               </li>
               <li>
-                <span className="label muted">About {product.productionWeeks} weeks later</span>
-                <h3>We begin making it</h3>
-                <p>Every comb is made to order, so production begins a couple of weeks after you buy.</p>
+                <span className="label muted">Next</span>
+                <h3>We make it</h3>
+                <p>Your comb is made after you preorder. Changed your mind before then? Email us and we&apos;ll refund you.</p>
               </li>
               <li>
                 <span className="label muted">When it&apos;s ready</span>
@@ -157,7 +157,7 @@ export default async function Home({
             <h2 id="gift-title">Buying for her? <em>Make it this.</em></h2>
             <p>
               Ship it straight to her and add a gift note at checkout. We tuck the note in and leave the receipt out.
-              Order early: production starts about {product.productionWeeks} weeks after you order.
+              {product.guarantee}
             </p>
             <a href="#shop" className="btn">Send as a gift · {price.replace(" CAD", "")}</a>
           </div>
@@ -182,8 +182,8 @@ export default async function Home({
         <div className="wrap">
           <div className="footer-cols">
             <div>
-              <h4>Made to order</h4>
-              <ul><li>Production begins about {product.productionWeeks} weeks after you order. We email you when it ships.</li></ul>
+              <h4>Money-back guarantee</h4>
+              <ul><li>Not satisfied? We&apos;ll refund you. Preorders can be refunded any time before we make your comb.</li></ul>
             </div>
             <div>
               <h4>Shop</h4>
@@ -194,7 +194,7 @@ export default async function Home({
               </ul>
             </div>
             <div>
-              <h4>Contact</h4>
+              <h4>Customer support</h4>
               <ul><li><a href={`mailto:${product.contactEmail}`}>{product.contactEmail}</a></li></ul>
             </div>
           </div>

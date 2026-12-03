@@ -35,13 +35,13 @@ export default async function Success({
         {paid ? (
           <>
             <p>
-              We&apos;ve sent a receipt{email ? ` to ${email}` : ""}. Production on your {product.name} begins
-              about {product.productionWeeks} weeks from today, and we&apos;ll email you again when it ships.
+              We&apos;ve sent a receipt{email ? ` to ${email}` : ""}. Your {product.name} is a preorder,
+              so we&apos;ll make it next and email you again when it ships. {product.guarantee}
             </p>
             {total && (
               <div className="receipt">
                 <div><span>Total paid</span><span>{total}</span></div>
-                <div><span>Production starts</span><span>In about {product.productionWeeks} weeks</span></div>
+                <div><span>Guarantee</span><span>Money back</span></div>
               </div>
             )}
           </>
@@ -49,7 +49,7 @@ export default async function Success({
           <p>We couldn&apos;t find a completed order for this page. If you were charged, check your email for a receipt or contact us.</p>
         )}
         <p>
-          Questions? Email <a href={`mailto:${product.contactEmail}`}>{product.contactEmail}</a>.
+          Changed your mind or need help? Email <a href={`mailto:${product.contactEmail}`}>{product.contactEmail}</a>.
         </p>
         <p><a href="/">Back to the shop</a></p>
       </div>

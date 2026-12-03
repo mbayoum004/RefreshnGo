@@ -8,8 +8,7 @@ export default function MadeNote() {
         <path d="M12 7v5l3 2" />
       </svg>
       <p>
-        <strong>Made to order.</strong> Production begins about {product.productionWeeks} weeks after you
-        order, so please allow extra time, especially for gifts.
+        <strong>Preorder with a money-back guarantee.</strong> {product.refundPolicy}
       </p>
     </div>
   );

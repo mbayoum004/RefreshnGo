@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
         },
       ],
       custom_text: {
-        submit: { message: product.disclaimer },
+        submit: { message: `${product.disclaimer} ${product.guarantee}` },
       },
       success_url: `${base}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/?checkout=canceled`,
