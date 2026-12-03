@@ -13,13 +13,15 @@ export function getStripe(): Stripe {
   return client;
 }
 
-/** The public URL of the site, used for Stripe redirect URLs. */
-export function siteUrl(fallbackOrigin: string): string {
-  const fromEnv =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    process.env.URL || // set automatically by Netlify
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "");
-  return (fromEnv || fallbackOrigin).replace(/\/$/, "");
+/** The shop's public address, used for Stripe's return links and product images. */
+export const PRODUCTION_URL = "https://refreshngo.me";
+
+/**
+ * Where Stripe sends customers back to. Local development returns to
+ * localhost; everywhere else uses the real domain, so a stale Netlify
+ * setting can't send customers to an old address.
+ */
+export function siteUrl(requestOrigin: string): string {
+  const isLocal = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(requestOrigin);
+  return isLocal ? requestOrigin : PRODUCTION_URL;
 }

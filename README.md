@@ -63,7 +63,6 @@ The site needs a small server part (to create Stripe checkouts and receive webho
 2. Click **Add new site → Import an existing project → GitHub**, and pick `RefreshnGo`. Netlify detects Next.js; leave the build settings as they are.
 3. Before deploying, open **Add environment variables** and add:
    - `STRIPE_SECRET_KEY`: your Stripe secret key
-   - `NEXT_PUBLIC_SITE_URL`: your site address, e.g. `https://refreshngo.netlify.app` (update it when you add your domain)
    - `STRIPE_WEBHOOK_SECRET`: leave for now, you'll add it in step 5
 4. Click **Deploy**. Netlify gives you a `something.netlify.app` address; you can rename it under **Site configuration → Change site name**.
 5. In Stripe, go to **Developers → Webhooks → Add endpoint**:
@@ -79,7 +78,7 @@ From then on, every push to the `main` branch on GitHub redeploys the site autom
 1. Buy a domain from any registrar (Namecheap, Porkbun, Cloudflare, or Netlify itself). A `.ca` or `.com` usually costs $15–25 CAD a year.
 2. In Netlify, open **Domain management → Add a domain** and enter it.
 3. Either let Netlify manage DNS (it shows four nameservers; paste them into your registrar's nameserver settings), or keep your registrar's DNS and add the records Netlify shows you. Netlify sets up HTTPS on its own once DNS is working, usually within an hour.
-4. Update `NEXT_PUBLIC_SITE_URL` in Netlify to the new address and redeploy.
+4. Change `PRODUCTION_URL` in `lib/stripe.ts` to the new address and push.
 5. In Stripe, edit the webhook endpoint URL to use the new domain. The signing secret stays the same.
 
 ## Going live
