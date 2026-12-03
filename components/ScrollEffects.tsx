@@ -44,6 +44,11 @@ export default function ScrollEffects() {
         // 1 when its bottom reaches the top.
         const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
         el.style.setProperty("--p", p.toFixed(4));
+        // --q: 0 to 1 while a tall section is pinned (its top passes the
+        // top of the screen until its bottom reaches the bottom).
+        const pinned = r.height - vh;
+        const q = pinned > 0 ? Math.min(1, Math.max(0, -r.top / pinned)) : p;
+        el.style.setProperty("--q", q.toFixed(4));
       }
     };
     const onScroll = () => {

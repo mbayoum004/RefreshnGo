@@ -18,7 +18,7 @@ export default async function Home({
   searchParams: Promise<{ checkout?: string }>;
 }) {
   const { checkout } = await searchParams;
-  const showcase = product.images.find((i) => i.src === "/comb-side.jpg") ?? product.images[0];
+  const showcase = product.images.find((i) => i.src === "/comb-counter.jpg") ?? product.images[0];
   const price = formatPrice(product.priceCents);
 
   return (
@@ -76,8 +76,14 @@ export default async function Home({
         <section className="showcase" id="showcase" aria-label="The Refresh Comb" data-scrub>
           <div className="showcase-sticky">
             <p className="showcase-line">Dry. Detangle. <em>Go.</em></p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="showcase-img" src={showcase.src} alt={showcase.alt} width={showcase.width} height={showcase.height} loading="eager" />
+            <div className="showcase-frame">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="showcase-img" src={showcase.src} alt={showcase.alt} width={showcase.width} height={showcase.height} loading="eager" />
+            </div>
+            <p className="showcase-caption">
+              <span className="label">The Refresh Comb</span>
+              Towel and comb, in one.
+            </p>
           </div>
         </section>
 
