@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error("Checkout session failed:", err);
     return NextResponse.json(
-      { error: "We couldn't start checkout. Please try again in a moment." },
+      { error: "We couldn't start checkout. Please try again in a moment.", debug: err instanceof Error ? err.message : String(err) }, // TEMP
       { status: 500 }
     );
   }
