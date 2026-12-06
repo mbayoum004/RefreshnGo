@@ -2,7 +2,15 @@
 
 import { useState } from "react";
 
-export default function BuyBox({ max }: { max: number }) {
+export default function BuyBox({
+  max,
+  item = "brush",
+  label = "Order now",
+}: {
+  max: number;
+  item?: "brush" | "cloth";
+  label?: string;
+}) {
   const [qty, setQty] = useState(1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -14,7 +22,7 @@ export default function BuyBox({ max }: { max: number }) {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ quantity: qty }),
+        body: JSON.stringify({ item, quantity: qty }),
       });
       const data = await res.json();
       if (!res.ok || !data.url) throw new Error(data.error || "Checkout is unavailable right now.");
@@ -38,7 +46,7 @@ export default function BuyBox({ max }: { max: number }) {
           </button>
         </div>
         <button type="button" className="btn" onClick={checkout} aria-busy={busy} disabled={busy}>
-          {busy ? "Opening secure checkout…" : "Order now"}
+          {busy ? "Opening secure checkout…" : label}
         </button>
       </div>
       {error && (

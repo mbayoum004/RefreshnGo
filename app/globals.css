@@ -142,6 +142,15 @@ em { font-style: normal; color: var(--champagne); }
 .gift h2 { font-size: var(--step-3); }
 .gift p { color: var(--muted); font-weight: 300; max-width: 52ch; }
 
+/* Cloth: a simple add-on band, no imagery */
+.cloth .wrap { padding-block: clamp(48px, 7vw, 96px); max-width: 620px; display: grid; gap: 18px; justify-items: center; text-align: center; }
+.cloth { background: var(--latte); border-radius: 28px; margin-inline: max(12px, env(safe-area-inset-left, 0px)); }
+.cloth h2 { font-size: var(--step-2); }
+.cloth .buy { width: 100%; margin-top: 6px; }
+.cloth .buy-row { justify-content: center; }
+.cloth .secure { justify-content: center; }
+.cloth-note { color: var(--muted); font-weight: 300; font-size: var(--step--1); max-width: 46ch; }
+
 /* FAQ */
 .faq { border-top: 1px solid var(--line); }
 .faq .wrap { padding-block: clamp(56px, 8vw, 110px); display: grid; gap: 36px; max-width: 860px; }
