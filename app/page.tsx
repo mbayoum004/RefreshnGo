@@ -169,7 +169,8 @@ export default async function Home({
                 muted
                 loop
                 playsInline
-                controls
+                disablePictureInPicture
+                aria-label="The Refresh Brush in action"
                 preload="metadata"
               />
               <p>{product.video.caption}</p>
