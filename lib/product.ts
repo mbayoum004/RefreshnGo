@@ -26,6 +26,20 @@ export const product = {
     { src: "/comb-shelf.jpg", alt: "The Refresh Brush resting on a bathroom counter", width: 1448, height: 1086 },
   ],
 
+  // Before and after photos for the "Real results" section.
+  results: {
+    before: { src: "/results-before.webp", alt: "Before: frizzy, flyaway hair", width: 960, height: 1200 },
+    after: { src: "/results-after.webp", alt: "After brushing with the Refresh Brush: smooth, glossy waves", width: 960, height: 1200 },
+  },
+
+  // The video section appears on the site once src is set.
+  // Put the MP4 in /public and set src to its path, e.g. "/refresh-brush.mp4".
+  video: {
+    src: "/refresh-brush.mp4",
+    poster: "/refresh-brush-poster.webp",
+    caption: "See the Refresh Brush in action.",
+  },
+
   // Short facts shown under the buy button.
   details: [
     { label: "Type", value: "Defrizzing hairbrush" },
