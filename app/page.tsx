@@ -34,6 +34,7 @@ export default async function Home({
         <div className="wrap">
           <nav className="nav-left" aria-label="Main">
             <a href="#shop">The brush</a>
+            <a href="#results">Results</a>
             <a href="#gift">Gifting</a>
             <a href="#faq">FAQ</a>
           </nav>
@@ -84,6 +85,23 @@ export default async function Home({
               <span className="label">The Refresh Brush</span>
               Frizz, handled.
             </p>
+          </div>
+        </section>
+
+        <section className="results" id="results" aria-labelledby="results-title">
+          <div className="wrap">
+            <span className="label" style={{ color: "var(--champagne)" }} data-reveal>Real results</span>
+            <h2 id="results-title" data-reveal>From frizz <em>to finished.</em></h2>
+            <p className="results-intro" data-reveal>Same hair, before and after the Refresh Brush.</p>
+            <div className="results-pair">
+              {([["Before", product.results.before], ["After", product.results.after]] as const).map(([label, img]) => (
+                <figure key={label} data-reveal>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+                  <figcaption className="label">{label}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -138,6 +156,26 @@ export default async function Home({
             </div>
           </div>
         </section>
+
+        {product.video.src && (
+          <section className="film" id="video" aria-label="Video">
+            <div className="wrap" data-reveal>
+              <video
+                width={576}
+                height={1024}
+                src={product.video.src}
+                poster={product.video.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                preload="metadata"
+              />
+              <p>{product.video.caption}</p>
+            </div>
+          </section>
+        )}
 
         <section className="steps-section" aria-labelledby="how">
           <div className="wrap">
