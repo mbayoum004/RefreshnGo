@@ -121,24 +121,17 @@ export function faqWithDisclaimer() {
 }
 
 /**
- * The second product: a microfibre cloth, sold on its own with its own
+ * The add-on: a replacement microfibre cloth, sold on its own with its own
  * buy section and Stripe checkout. Edit its name, price and copy here.
  * Preorder, guarantee and refund wording is shared with the brush above.
  */
 export const cloth = {
-  name: "The Refresh Cloth", // working name, change if you have one
-  tagline: "Soft microfibre, made to travel.",
-  description:
-    "A soft, quick-drying microfibre cloth. Gentle on hair and light enough to fold into your bag next to your brush.",
+  name: "Replacement microfibre cloth",
+  description: "A fresh microfibre cloth for your Refresh Brush.",
 
   // Price in the smallest currency unit (cents). 500 = $5.00.
   priceCents: 500,
   maxQuantity: 10,
-
-  details: [
-    { label: "Material", value: "Microfibre" },
-    { label: "Guarantee", value: "Money back" },
-  ],
 
   disclaimer:
     "This is a preorder: we'll email you when your cloth ships.",

@@ -215,50 +215,13 @@ export default async function Home({
         </section>
 
         <section className="cloth" id="cloth" aria-labelledby="cloth-title">
-          <div className="wrap">
-            <div className="cloth-visual" data-reveal aria-hidden="true">
-              <svg viewBox="0 0 400 300" role="presentation">
-                <defs>
-                  <linearGradient id="cloth-a" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#f6efe2" />
-                    <stop offset="1" stopColor="#e6d7bb" />
-                  </linearGradient>
-                  <linearGradient id="cloth-b" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#efe4cf" />
-                    <stop offset="1" stopColor="#dcc8a4" />
-                  </linearGradient>
-                </defs>
-                <ellipse cx="200" cy="246" rx="140" ry="14" fill="#2a241f" opacity=".06" />
-                <rect x="70" y="150" width="260" height="90" rx="16" fill="url(#cloth-b)" />
-                <rect x="80" y="104" width="240" height="84" rx="16" fill="url(#cloth-a)" />
-                <rect x="90" y="60" width="220" height="80" rx="16" fill="#f8f3ea" stroke="#e6d7bb" />
-                <path d="M110 100h180" stroke="#d4b06a" strokeWidth="1" opacity=".5" />
-              </svg>
-            </div>
-            <div className="cloth-info" data-reveal>
-              <span className="label" style={{ color: "var(--champagne)" }}>Also from {product.brand}</span>
-              <h2 id="cloth-title">{cloth.name}</h2>
-              <div className="price">{clothPrice.replace(" CAD", "")}<small>CAD</small></div>
-              <p className="lede">{cloth.description}</p>
-              <BuyBox max={cloth.maxQuantity} item="cloth" label="Order the cloth" />
-              <div className="accordion">
-                <details>
-                  <summary>Details</summary>
-                  <dl className="specs">
-                    {cloth.details.map((d) => (
-                      <div key={d.label}>
-                        <dt>{d.label}</dt>
-                        <dd>{d.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </details>
-                <details>
-                  <summary>Preorder &amp; refunds</summary>
-                  <p>{cloth.disclaimer} {cloth.refundPolicy}</p>
-                </details>
-              </div>
-            </div>
+          <div className="wrap" data-reveal>
+            <span className="label" style={{ color: "var(--champagne)" }}>Add-on</span>
+            <h2 id="cloth-title">Add a replacement cloth</h2>
+            <p className="lede">{cloth.description}</p>
+            <div className="price">{clothPrice.replace(" CAD", "")}<small>CAD</small></div>
+            <BuyBox max={cloth.maxQuantity} item="cloth" label="Add replacement cloth" />
+            <p className="cloth-note">{cloth.disclaimer} {product.guarantee}</p>
           </div>
         </section>
 
@@ -288,7 +251,7 @@ export default async function Home({
               <h4>Shop</h4>
               <ul>
                 <li><a href="#shop">The Refresh Brush</a></li>
-                <li><a href="#cloth">{cloth.name}</a></li>
+                <li><a href="#cloth">Replacement cloth</a></li>
                 <li><a href="#gift">Gifting</a></li>
                 <li><a href="#faq">FAQ</a></li>
               </ul>
