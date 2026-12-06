@@ -12,8 +12,8 @@
   --sage-soft: #f4f1e8;
   --on-dark: #ffffff;
 
-  --display: "Tenor Sans", "Optima", "Candara", ui-sans-serif, sans-serif;
-  --body: "Jost", "Futura", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
+  --display: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --step--2: 0.6875rem;
   --step--1: 0.8125rem;
@@ -260,3 +260,20 @@ em { font-style: normal; color: var(--champagne); }
   .hero-inner, .scroll-cue { opacity: 1; transform: none; }
   .hero-eyebrow, .hero-word, .hero-amp, .hero-tag, .hero-links, .scroll-cue span { animation: none; }
 }
+
+/* Real results: before and after */
+.results .wrap { padding-block: clamp(64px, 9vw, 130px); display: grid; gap: clamp(28px, 4vw, 48px); justify-items: center; text-align: center; }
+.results h2 { font-size: var(--step-3); }
+.results-intro { color: var(--muted); font-weight: 300; max-width: 46ch; }
+.results-pair { width: 100%; max-width: 880px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); margin: 0; }
+.results-pair figure { margin: 0; display: grid; gap: 14px; }
+.results-pair img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-img); background: var(--latte); }
+.results-pair figcaption { color: var(--muted); }
+.results-pair figure:last-child figcaption { color: var(--champagne); }
+.motion-on .results-pair figure:last-child[data-reveal] { transition-delay: .15s; }
+
+/* Video */
+.film { padding-block: clamp(24px, 4vw, 48px); }
+.film .wrap { display: grid; gap: 22px; justify-items: center; text-align: center; }
+.film video { width: min(100%, 420px); height: auto; aspect-ratio: 9 / 16; max-height: 82svh; border-radius: var(--r-img); background: #111; object-fit: cover; }
+.film p { color: var(--muted); font-weight: 300; }
