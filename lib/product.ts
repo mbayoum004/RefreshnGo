@@ -105,3 +105,41 @@ export function faqWithDisclaimer() {
   };
   return product.faq.map((f) => (filled[f.q] ? { ...f, a: filled[f.q] } : f));
 }
+
+/**
+ * The second product: a microfibre cloth, sold on its own with its own
+ * buy section and Stripe checkout. Edit its name, price and copy here.
+ * Preorder, guarantee and refund wording is shared with the brush above.
+ */
+export const cloth = {
+  name: "The Refresh Cloth", // working name, change if you have one
+  tagline: "Soft microfibre, made to travel.",
+  description:
+    "A soft, quick-drying microfibre cloth. Gentle on hair and light enough to fold into your bag next to your brush.",
+
+  // Price in the smallest currency unit (cents). 500 = $5.00.
+  priceCents: 500,
+  maxQuantity: 10,
+
+  details: [
+    { label: "Material", value: "Microfibre" },
+    { label: "Guarantee", value: "Money back" },
+  ],
+
+  disclaimer:
+    "This is a preorder: we'll email you when your cloth ships.",
+  refundPolicy:
+    "Because this is a preorder, we're flexible: if you change your mind before it ships, just email us and we'll refund you. And if you're not satisfied once it arrives, our money-back guarantee has you covered.",
+};
+
+/** What the checkout can sell. The browser picks one of these keys; the server sets the price. */
+export const shopItems = {
+  brush: { name: product.name, priceCents: product.priceCents, maxQuantity: product.maxQuantity, disclaimer: product.disclaimer },
+  cloth: { name: cloth.name, priceCents: cloth.priceCents, maxQuantity: cloth.maxQuantity, disclaimer: cloth.disclaimer },
+} as const;
+
+export type ShopItem = keyof typeof shopItems;
+
+export function isShopItem(value: unknown): value is ShopItem {
+  return typeof value === "string" && Object.prototype.hasOwnProperty.call(shopItems, value);
+}

@@ -142,6 +142,15 @@ em { font-style: normal; color: var(--champagne); }
 .gift h2 { font-size: var(--step-3); }
 .gift p { color: var(--muted); font-weight: 300; max-width: 52ch; }
 
+/* Cloth: the second product, a quieter echo of the main product block */
+.cloth { border-top: 1px solid var(--line); }
+.cloth .wrap { padding-block: clamp(56px, 8vw, 110px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.cloth-visual { aspect-ratio: 4 / 3; border-radius: var(--r-img); background: radial-gradient(70% 70% at 50% 45%, var(--bg) 0%, var(--latte) 100%); display: grid; place-items: center; padding: 8%; }
+.cloth-visual svg { width: 100%; height: auto; }
+.cloth-info { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.cloth-info h2 { font-size: var(--step-2); }
+@media (max-width: 860px) { .cloth .wrap { grid-template-columns: 1fr; } }
+
 /* FAQ */
 .faq { border-top: 1px solid var(--line); }
 .faq .wrap { padding-block: clamp(56px, 8vw, 110px); display: grid; gap: 36px; max-width: 860px; }
