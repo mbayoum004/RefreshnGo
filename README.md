@@ -14,7 +14,7 @@ Everything lives in **`lib/product.ts`**: brand, product name, price (in cents, 
 
 - Return policy
 - Delivery time after shipping
-- Contact email (currently `hello@example.com`)
+- Contact email (`refreshngosupport@gmail.com`)
 
 Photos go in `public/`. Add them to the `images` list in `lib/product.ts`; the first one is the main photo.
 

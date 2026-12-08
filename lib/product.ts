@@ -100,7 +100,7 @@ export const product = {
     },
   ],
 
-  contactEmail: "hello@example.com", // PLACEHOLDER
+  contactEmail: "refreshngosupport@gmail.com",
 };
 
 export function formatPrice(cents: number, currency = product.currency) {
