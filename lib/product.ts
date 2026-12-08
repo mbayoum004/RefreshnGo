@@ -69,7 +69,7 @@ export const product = {
   guarantee:
     "Not satisfied? We offer a money-back guarantee.",
   refundPolicy:
-    "Because this is a preorder and we haven't made your brush yet, we're flexible: if you change your mind, just email us and we'll refund you. And if you're not satisfied once it arrives, our money-back guarantee has you covered.",
+    "Because this is a preorder and we haven't made your brush yet, we're flexible: if you change your mind, just email us and we'll refund you.",
 
   shipping: {
     // ISO country codes Stripe Checkout will accept shipping addresses for.
