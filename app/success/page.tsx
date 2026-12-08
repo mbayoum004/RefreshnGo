@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cloth, formatPrice, product } from "@/lib/product";
+import { formatPrice, product } from "@/lib/product";
 import { getStripe } from "@/lib/stripe";
 
 export const metadata: Metadata = { title: `Thank you | ${product.brand}`, robots: { index: false } };
@@ -21,7 +21,6 @@ export default async function Success({
     try {
       const s = await getStripe().checkout.sessions.retrieve(session_id);
       paid = s.payment_status === "paid";
-      if (s.metadata?.item === "cloth") itemName = cloth.name;
       email = s.customer_details?.email ?? null;
       total = s.amount_total != null ? formatPrice(s.amount_total, s.currency ?? product.currency) : null;
     } catch {
