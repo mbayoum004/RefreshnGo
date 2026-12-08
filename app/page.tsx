@@ -2,7 +2,7 @@ import BuyBox from "@/components/BuyBox";
 import MadeNote from "@/components/MadeNote";
 import ProductGallery from "@/components/ProductGallery";
 import ScrollEffects from "@/components/ScrollEffects";
-import { cloth, faqWithDisclaimer, formatPrice, product } from "@/lib/product";
+import { faqWithDisclaimer, formatPrice, product } from "@/lib/product";
 
 function Wordmark() {
   return (
@@ -20,7 +20,6 @@ export default async function Home({
   const { checkout } = await searchParams;
   const showcase = product.images.find((i) => i.src === "/comb-counter.jpg") ?? product.images[0];
   const price = formatPrice(product.priceCents);
-  const clothPrice = formatPrice(cloth.priceCents);
 
   return (
     <>
@@ -214,17 +213,6 @@ export default async function Home({
           </div>
         </section>
 
-        <section className="cloth" id="cloth" aria-labelledby="cloth-title">
-          <div className="wrap" data-reveal>
-            <span className="label" style={{ color: "var(--champagne)" }}>Add-on</span>
-            <h2 id="cloth-title">Add a replacement cloth</h2>
-            <p className="lede">{cloth.description}</p>
-            <div className="price">{clothPrice.replace(" CAD", "")}<small>CAD</small></div>
-            <BuyBox max={cloth.maxQuantity} item="cloth" label="Add replacement cloth" />
-            <p className="cloth-note">{cloth.disclaimer} {product.guarantee}</p>
-          </div>
-        </section>
-
         <section className="faq" id="faq" aria-labelledby="faq-title">
           <div className="wrap">
             <h2 id="faq-title" className="section-title">Questions</h2>
@@ -251,7 +239,6 @@ export default async function Home({
               <h4>Shop</h4>
               <ul>
                 <li><a href="#shop">The Refresh Brush</a></li>
-                <li><a href="#cloth">Replacement cloth</a></li>
                 <li><a href="#gift">Gifting</a></li>
                 <li><a href="#faq">FAQ</a></li>
               </ul>

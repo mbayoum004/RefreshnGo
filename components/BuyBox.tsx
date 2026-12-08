@@ -8,7 +8,7 @@ export default function BuyBox({
   label = "Order now",
 }: {
   max: number;
-  item?: "brush" | "cloth";
+  item?: "brush";
   label?: string;
 }) {
   const [qty, setQty] = useState(1);
