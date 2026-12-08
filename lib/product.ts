@@ -35,8 +35,8 @@ export const product = {
   // The video section appears on the site once src is set.
   // Put the MP4 in /public and set src to its path, e.g. "/refresh-brush.mp4".
   video: {
-    src: "/refresh-brush.mp4",
-    poster: "/refresh-brush-poster.webp",
+    src: "/refresh-brush-v2.mp4",
+    poster: "/refresh-brush-v2-poster.webp",
     caption: "See the Refresh Brush in action.",
   },
 
